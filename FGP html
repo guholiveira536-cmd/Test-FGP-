@@ -1,0 +1,472 @@
+HTML
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FGP Soluções | Inteligência Digital & Crescimento Empresarial</title>
+    
+    <style>
+        /* --- ESTILOS DE SEGURANÇA PARA EVITAR TELA EM BRANCO NO CHROME --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-principal: #030712;
+            --bg-card: rgba(10, 20, 40, 0.7);
+            --azul-glow: #00f2ff;
+            --magenta-glow: #ff007f;
+            --laranja-glow: #ffa500;
+            --texto-claro: #f3f4f6;
+            --texto-mutado: #9ca3af;
+            --borda-cyber: rgba(0, 242, 255, 0.2);
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #030712 !important; /* Força o fundo escuro imediatamente */
+            color: #f3f4f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fontes seguras do sistema */
+            overflow-x: hidden;
+        }
+
+        /* Canvas de Fundo Animado (Estética de IA/Servidores) */
+        #data-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            display: block;
+        }
+
+        /* Camada estrutural para garantir visibilidade do conteúdo no Chrome */
+        .conteudo-site {
+            position: relative;
+            z-index: 5;
+            display: block;
+            width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- HEADER / MENU --- */
+        header {
+            width: 100%;
+            background: #060b19;
+            border-bottom: 1px solid var(--borda-cyber);
+            position: relative;
+            z-index: 10;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #ffffff;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: var(--azul-glow);
+            box-shadow: 0 0 10px var(--azul-glow);
+            border-radius: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--texto-mutado);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 100px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 242, 255, 0.08);
+            border: 1px solid var(--azul-glow);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--azul-glow);
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #ffffff;
+        }
+
+        h1 span {
+            color: var(--azul-glow);
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--texto-mutado);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--azul-glow);
+            color: #030712;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+            margin-right: 15px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- SEÇÕES DE CONTEÚDO --- */
+        section {
+            padding: 80px 0;
+            position: relative;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .grid-3 {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+
+        .card {
+            flex: 1 1 300px;
+            background: var(--bg-card);
+            border: 1px solid var(--borda-cyber);
+            border-radius: 12px;
+            padding: 40px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 24px;
+        }
+
+        .icon-blue { background: rgba(0, 242, 255, 0.15); color: var(--azul-glow); border: 1px solid var(--azul-glow); }
+        .icon-magenta { background: rgba(255, 0, 127, 0.15); color: var(--magenta-glow); border: 1px solid var(--magenta-glow); }
+        .icon-orange { background: rgba(255, 165, 0, 0.15); color: var(--laranja-glow); border: 1px solid var(--laranja-glow); }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .card p {
+            color: var(--texto-mutado);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+
+        .card-list {
+            list-style: none;
+        }
+
+        .card-list li {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #f3f4f6;
+        }
+
+        .card-list li::before {
+            content: '✓';
+            color: var(--azul-glow);
+            font-weight: bold;
+        }
+
+        /* Painel de Métricas (Estética da Foto 1) */
+        .painel-grafico {
+            background: #060b19;
+            border: 1px solid var(--borda-cyber);
+            border-radius: 16px;
+            padding: 40px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .metric-box {
+            text-align: center;
+        }
+
+        .metric-num {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+
+        .c-blue { color: var(--azul-glow); }
+        .c-orange { color: var(--laranja-glow); }
+
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--borda-cyber);
+            text-align: center;
+            background: #02040a;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="data-bg"></canvas>
+
+    <div class="conteudo-site">
+        
+        <header>
+            <div class="container nav">
+                <div class="logo">FGP SOLUÇÕES</div>
+                <ul class="nav-links">
+                    <li><a href="#sobre" style="color: #9ca3af; text-decoration: none;">Sobre</a></li>
+                    <li><a href="#solucoes" style="color: #9ca3af; text-decoration: none;">Soluções</a></li>
+                    <li><a href="#diferencial" style="color: #9ca3af; text-decoration: none;">Diferencial</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <section class="hero" id="sobre">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="badge">Empresa de Tecnologia • Fundada em 2025</div>
+                    <h1>Não criamos apenas sites. Desenvolvemos <span>Ativos Estratégicos</span> de Vendas.</h1>
+                    <p>Na <strong>FGP Soluções</strong>, desenvolvemos ecossistemas e plataformas estratégicas focadas em conversão, relacionamento com clientes, retenção, fidelização e prevenção de perda de oportunidades comerciais. Transformamos plataformas comuns em ferramentas reais de crescimento para o seu negócio.</p>
+                    <div>
+                        <a href="#solucoes" class="btn btn-primary">Ver Soluções</a>
+                        <a href="#diferencial" class="btn btn-secondary">Nosso Diferencial</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: rgba(6, 11, 25, 0.4);">
+            <div class="container">
+                <h2 class="section-title">Nossa Missão</h2>
+                <p style="text-align: center; max-width: 800px; margin: -20px auto 40px auto; color: var(--texto-mutado);">Cada projeto estruturado pela FGP Soluções gera valor real através de automação de processos e inteligência comercial.</p>
+                
+                <div class="painel-grafico">
+                    <div class="metric-box">
+                        <div class="metric-num c-blue">100%</div>
+                        <p style="color: var(--texto-mutado); font-size: 0.9rem; text-transform: uppercase; margin-top: 8px;">Foco em Retenção</p>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-num c-orange">+10</div>
+                        <p style="color: var(--texto-mutado); font-size: 0.9rem; text-transform: uppercase; margin-top: 8px;">Soluções Operando</p>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-num c-blue">API</div>
+                        <p style="color: var(--texto-mutado); font-size: 0.9rem; text-transform: uppercase; margin-top: 8px;">Conectividade Total</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solucoes">
+            <div class="container">
+                <h2 class="section-title">O Que Fazemos</h2>
+                
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-icon icon-blue">WEB</div>
+                        <h3>Desenvolvimento Web</h3>
+                        <p>Criação de sites institucionais, landing pages, portais corporativos e sistemas web com foco absoluto em engenharia avançada:</p>
+                        <ul class="card-list">
+                            <li>Velocidade extrema e SEO</li>
+                            <li>Responsividade em qualquer ecrã</li>
+                            <li>Experiência do Utilizador (UX)</li>
+                            <li>Arquiteturas Escaláveis</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon icon-magenta">API</div>
+                        <h3>Desenvolvimento de APIs</h3>
+                        <p>Desenvolvemos integrações customizadas para unificar os seus sistemas atuais e automatizar tarefas manuais:</p>
+                        <ul class="card-list">
+                            <li>Integração direta com WhatsApp</li>
+                            <li>Sincronização de CRMs e ERPs</li>
+                            <li>Gateways e APIs de Pagamento</li>
+                            <li>Automação de fluxos de Marketing</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon icon-orange">RET</div>
+                        <h3>Soluções de Retenção</h3>
+                        <p>O coração do nosso ecossistema. Ferramentas construídas para que a sua empresa não perca leads qualificados:</p>
+                        <ul class="card-list">
+                            <li>Captura automática de tráfego</li>
+                            <li>Registro inteligente de dados</li>
+                            <li>Recuperação de carrinhos/compras</li>
+                            <li>Estratégias de reengajamento</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="diferencial" style="background: rgba(6, 11, 25, 0.4);">
+            <div class="container" style="text-align: center;">
+                <h2 class="section-title">Diferencial Competitivo</h2>
+                <p style="max-width: 700px; margin: 0 auto 40px auto; color: var(--texto-mutado);">Não agimos como uma agência de marketing comum. Somos uma empresa de tecnologia especializada em crescimento empresarial e digitalização de processos.</p>
+                
+                <div class="grid-3" style="text-align: left;">
+                    <div class="card">
+                        <h4 style="color: var(--azul-glow); margin-bottom: 12px; font-size: 1.15rem;">Propósito Estratégico</h4>
+                        <p>Cada recurso inserido na plataforma obedece a uma meta clara: reter clientes e aumentar o faturamento recorrente.</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: var(--magenta-glow); margin-bottom: 12px; font-size: 1.15rem;">Público Alvo Abrangente</h4>
+                        <p>Soluções ideais para pequenas e médias empresas, prestadores de serviços, clínicas, transportadoras e negócios locais.</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: var(--laranja-glow); margin-bottom: 12px; font-size: 1.15rem;">Posicionamento Inovador</h4>
+                        <p>Transmitimos inteligência, inovação, performance e total confiabilidade técnica em cada entrega.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <p style="color: var(--texto-mutado); font-size: 0.9rem;">&copy; 2026 FGP Soluções. Todos os direitos reservados. Tecnologia focada em crescimento.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('data-bg');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            class Linha {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x = Math.random() * width;
+                    this.y = height + Math.random() * 50;
+                    this.speed = Math.random() * 1.5 + 0.5;
+                    this.length = Math.random() * 100 + 40;
+                    const r = Math.random();
+                    if(r < 0.6) this.color = 'rgba(0, 242, 255, 0.2)';
+                    else if(r < 0.85) this.color = 'rgba(255, 0, 127, 0.2)';
+                    else this.color = 'rgba(255, 165, 0, 0.2)';
+                }
+                update() {
+                    this.y -= this.speed;
+                    if(this.y < -this.length) this.reset();
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.strokeStyle = this.color;
+                    ctx.lineWidth = 1;
+                    ctx.moveTo(this.x, this.y);
+                    ctx.lineTo(this.x, this.y + this.length);
+                    ctx.stroke();
+                }
+            }
+
+            const linhas = [];
+            for(let i=0; i<30; i++) { linhas.push(new Linha()); }
+
+            function rodar() {
+                ctx.clearRect(0, 0, width, height);
+                linhas.forEach(l => { l.update(); l.draw(); });
+                requestAnimationFrame(rodar);
+            }
+            rodar();
+        });
+    </script>
+</body>
+</html>
